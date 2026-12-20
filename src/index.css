@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --resp-canvas: #15171e;
+  --resp-panel: #101218;
+  --resp-bubble-bot: #252832;
+  --resp-bubble-user: #5a57ea;
+  --resp-input: #1d2028;
+  --resp-border: rgba(255, 255, 255, 0.09);
+  --resp-pink: #f062a2;
+  --resp-pink-hover: #e14b8e;
+  --resp-indigo: #5a57ea;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--resp-canvas);
+  color: #f4f4f6;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Perspective architectural grid on the left hero canvas matching reference */
+.hero-grid-surface {
+  background-color: var(--resp-canvas);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(60% 50% at 25% 20%, rgba(240, 98, 162, 0.08) 0%, transparent 70%),
+    radial-gradient(50% 45% at 85% 90%, rgba(90, 87, 234, 0.08) 0%, transparent 65%);
+  background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
+}
+
+/* Subtle diagonal dot pattern inside the right chat panel */
+.chat-panel-surface {
+  background-color: var(--resp-panel);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.cinema-glass {
+  background: rgba(24, 27, 36, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+@keyframes typingPulse {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.typing-dot {
+  animation: typingPulse 1.2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot,
+  .animate-fade-rise {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CineMind AI",
+  "description": "Intelligent English movie chatbot with fuzzy spelling correction, persistent conversational memory, movie discovery, and spoiler-guarded explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
